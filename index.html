@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Encryption Tool – Secure Text & Password Encryption Online</title>
+  <meta name="description" content="Free online encryption tool to encrypt and decrypt text using a secret key. Secure, fast, client-side encryption. No login required.">
+  <meta name="keywords" content="
+    online encryption tool,
+    free encryption tool,
+    text encryption online,
+    encrypt text online free,
+    decrypt text online,
+    password encryption tool,
+    secure text encryptor,
+    secret key encryption,
+    AES encryption online,
+    CryptoJS encryption tool,
+    message encryption online,
+    data encryption tool,
+    private text encryption,
+    encrypt decrypt text tool,
+    online security tool,
+    client side encryption,
+    no login encryption tool,
+    browser based encryption,
+    secure message tool,
+    text security online
+  ">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+
+  <style>
+    body{
+      margin:0;
+      background:#0f1115;
+      color:#e6e6e6;
+      font-family:Arial, sans-serif;
+    }
+    header{
+      text-align:center;
+      padding:18px;
+      font-size:22px;
+      border-bottom:1px solid #2a2f3a;
+    }
+    .container{
+      max-width:1000px;
+      margin:30px auto;
+      padding:15px;
+    }
+    .box{
+      background:#171a21;
+      border:1px solid #2a2f3a;
+      border-radius:12px;
+      padding:16px;
+      margin-bottom:20px;
+    }
+    .row{
+      display:flex;
+      gap:20px;
+    }
+    @media(max-width:800px){
+      .row{flex-direction:column;}
+    }
+    label{
+      font-size:13px;
+      color:#9aa0aa;
+    }
+    textarea,input{
+      width:100%;
+      background:#0c0f14;
+      border:1px solid #2a2f3a;
+      border-radius:8px;
+      padding:10px;
+      color:white;
+      margin:6px 0 10px;
+    }
+    button{
+      background:#4f8cff;
+      border:none;
+      padding:8px 14px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .key-wrap{
+      position:relative;
+    }
+    .eye{
+      position:absolute;
+      right:10px;
+      top:50%;
+      transform:translateY(-50%);
+      cursor:pointer;
+      width:22px;
+      height:22px;
+      fill:#9aa0aa;
+    }
+    small{
+      color:#9aa0aa;
+      font-size:12px;
+    }
+    footer{
+      text-align:center;
+      font-size:12px;
+      color:#9aa0aa;
+      margin-top:30px;
+    }
+  </style>
+</head>
+<body>
+
+<header>Encryption Tool</header>
+
+<div class="container">
+  <div class="row">
+
+    <!-- ENCRYPT -->
+    <div class="box" style="flex:1">
+      <h3>Encrypt</h3>
+
+      <label>Plain Text</label>
+      <textarea id="plainText" rows="5"></textarea>
+
+      <label>Secret Key</label>
+      <div class="key-wrap">
+        <input id="encKey" type="password" placeholder="Create a key">
+        <svg class="eye" onclick="toggleKey('encKey', this)" viewBox="0 0 24 24">
+          <path class="eye-path" d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>
+          <line class="eye-line" x1="2" y1="2" x2="22" y2="22" stroke="#9aa0aa" stroke-width="2" style="display:none"/>
+        </svg>
+      </div>
+      <small>This key will be required for decryption</small><br><br>
+
+      <button onclick="encrypt()">Encrypt</button>
+
+      <label>Encrypted Text</label>
+      <textarea id="encryptedText" rows="4" readonly></textarea>
+    </div>
+
+    <!-- DECRYPT -->
+    <div class="box" style="flex:1">
+      <h3>Decrypt</h3>
+
+      <label>Encrypted Text</label>
+      <textarea id="cipherInput" rows="5"></textarea>
+
+      <label>Secret Key</label>
+      <div class="key-wrap">
+        <input id="decKey" type="password" placeholder="Enter same key">
+        <svg class="eye" onclick="toggleKey('decKey', this)" viewBox="0 0 24 24">
+          <path class="eye-path" d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>
+          <line class="eye-line" x1="2" y1="2" x2="22" y2="22" stroke="#9aa0aa" stroke-width="2" style="display:none"/>
+        </svg>
+      </div><br>
+
+      <button onclick="decrypt()">Decrypt</button>
+
+      <label>Decrypted Text</label>
+      <textarea id="decryptedText" rows="4" readonly></textarea>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © 2026 Encryption Tool
+</footer>
+
+<script>
+function toggleKey(id,icon){
+  const input=document.getElementById(id);
+  const eyePath=icon.querySelector('.eye-path');
+  const eyeLine=icon.querySelector('.eye-line');
+  const isHidden=input.type==="password";
+  input.type=isHidden?"text":"password";
+  eyeLine.style.display=isHidden?"block":"none";
+}
+
+function encrypt(){
+  const text=plainText.value.trim();
+  const key=encKey.value.trim();
+  if(!text||!key){alert("Text aur key chahiye"); return;}
+  encryptedText.value=CryptoJS.AES.encrypt(text,key).toString();
+}
+
+function decrypt(){
+  try{
+    const bytes=CryptoJS.AES.decrypt(cipherInput.value.trim(),decKey.value.trim());
+    decryptedText.value=bytes.toString(CryptoJS.enc.Utf8)||"Wrong key";
+  }catch{
+    decryptedText.value="Invalid encrypted text";
+  }
+}
+</script>
+
+</body>
+</html>
